@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Единство народов России</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- 🔹 Добавлены шрифты Google Fonts для современного вида -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 🔹 ЗАМЕНЕНА РАЗМЕТКА: Markdown-ссылки заменены на семантические теги HTML5 -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">🇷🇺 Единство народов</a>
+      <!-- 🔹 Убраны старые float-кнопки, добавлен корректный список навигации -->
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="tatar.html">Традиции хантов</a></li>
+        <li><a href="music.html">Музыка хантов</a></li>
+      </ul>
+    </nav>
+    <!-- 🔹 HERO: добавлен градиент поверх narod.jpg, кнопка-призыв, адаптивный размер шрифта -->
+    <div class="hero fade-in">
+      <h1>Единство Народов России</h1>
+      <p>Многообразие культур, языков и традиций, создающих уникальную мозаику нашей страны.</p>
+      <a href="tatar.html" class="btn">Узнать о культуре хантов →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 🔹 Текст разбит на логические блоки, убрана "каша" из параграфов -->
+    <section>
+      <h2>О проекте</h2>
+      <p>Единство народов России — одна из основополагающих ценностей, проявляющаяся в богатстве культур, сосредоточенных на огромной территории страны. Более 190 народов живут вместе, сохраняя свои обычаи, язык и верования, обогащая общее наследие.</p>
+      <p>Взаимное уважение, диалог культур и государственная поддержка национально-культурной автономии создают прочный фундамент для стабильности и процветания. В рамках этого проекта мы подробно расскажем о жизни, традициях и искусстве народа ханты.</p>
+    </section>
+
+    <section>
+      <h2>Видеообращение</h2>
+      <!-- 🔹 Добавлен адаптивный контейнер 16:9 вместо жёстких width/height -->
+      <div class="video-container">
+        <video controls poster="placeholder.jpg">
+          <source src="putin_unity.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+      <p>🔗 <a href="https://www.instagram.com/explore/tags/МЫРОССИЯ/" target="_blank" class="btn">Участвуй во флешмобе #МЫРОССИЯ</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Единство народов России. Сохраняем культурное наследие.</p>
+  </footer>
+</body>
+</html>

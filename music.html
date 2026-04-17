@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Музыка Хантов</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">🇷🇺 Единство народов</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="tatar.html">Традиции хантов</a></li>
+        <li><a href="music.html">Музыка хантов</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 🔹 ЖАНРЫ: добавлен audio-плеер в details, текст разбит на карточки -->
+    <section>
+      <h2>🎶 Жанры</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Лирические песни</h3><p>Импровизации на темы любви, колыбельные, напевы, отражающие настроение. Исполнители создают «личную мелодию» в рамках локальной традиции.</p></div>
+        <div class="card"><h3>Эпическая музыка</h3><p>Краткие напевы в сказках (северные ханты) или развёрнутые героические песни. Наиболее канонизированная область хантыйской музыки.</p></div>
+        <div class="card"><h3>Шаманская музыка</h3><p>Сопровождается игрой на бубне. Строго канонична: шаман передаёт «напевы духов», а не сочиняет свои.</p></div>
+      </div>
+      <details style="margin-top: 2rem;">
+        <summary>🎧 Послушать пример напева</summary>
+        <audio controls style="width: 100%; margin-top: 1rem;">
+          <source src="chant_sample.mp3" type="audio/mpeg">
+          Ваш браузер не поддерживает аудио.
+        </audio>
+      </details>
+    </section>
+
+    <!-- 🔹 ИНСТРУМЕНТЫ: добавлены описания, фото скрыто до клика -->
+    <section>
+      <h2>🪕 Традиционные инструменты</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Нарс-юх (санквылтап)</h3><p>«Играющее дерево». Струнный щипковый инструмент с корпусом-лодкой и резонатором в виде креста. 3–5 струн из оленьих кишок или сухожилий.</p></div>
+        <div class="card"><h3>Тумран</h3><p>Губной язычковый инструмент из кости. Тонкая пластинка с прорезью-язычком. Используется для создания вибрационных звуков.</p></div>
+        <div class="card"><h3>Тор-сапль-юх</h3><p>Арфообразный инструмент. Резонатор в форме лодки и высокий изогнутый гриф с головой коня. Исполняли только мужчины.</p></div>
+      </div>
+      <details style="margin-top: 2rem;">
+        <summary>📷 Показать инструменты</summary>
+        <img src="img4.jpg" alt="Хантыйские музыкальные инструменты" style="margin-top: 1rem;">
+        <img src="img5.jpg" alt="Хантыйские музыкальные инструменты" class="img5" style="margin-top: 1rem;">
+        <img src="img6.jpg" alt="Хантыйские музыкальные инструменты" class="img6" style="margin-top: 1rem;">
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Единство народов России. Сохраняем культурное наследие.</p>
+  </footer>
+</body>
+</html>

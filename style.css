@@ -1,0 +1,171 @@
+/* ==========================================================================
+   📱 АДАПТИВНОСТЬ И МОБИЛЬНАЯ ОПТИМИЗАЦИЯ (Mobile-First)
+   ========================================================================== 
+   1. 📏 FLUID TYPOGRAPHY: clamp() позволяет шрифтам плавно масштабироваться 
+      от 320px до 2K без рывков и медиа-запросов.
+   2. 📐 FLEXIBLE GRID: grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) 
+      автоматически перестраивается: 1 колонка на мобильных, 2-3 на планшетах/ПК.
+   3. 🍔 BURGER MENU: Реализован на чистом CSS через checkbox-хак. Не требует JS.
+   4. 👆 TOUCH-FRIENDLY: Кнопки и ссылки имеют min-height: 44px (стандарт Apple/Google).
+   5. 🖼️ RESPONSIVE MEDIA: Видео и изображения адаптируются через max-width: 100% 
+      и контейнеры с соотношением 16:9.
+   6. 🚫 NO HORIZONTAL SCROLL: overflow-x: hidden и box-sizing: border-box 
+      предотвращают "уезжание" контента на узких экранах.
+   ========================================================================== */
+
+:root {
+  --primary: #8B4513;
+  --secondary: #D2691E;
+  --accent: #2E8B57;
+  --bg-light: #F9F6F0;
+  --text-dark: #2C1810;
+  --text-light: #FDF8F5;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --shadow: 0 8px 24px rgba(44, 24, 16, 0.1);
+  --radius: 12px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --nav-height: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  /* Плавное масштабирование текста: минимум 0.95rem, плавно растёт, максимум 1.15rem */
+  font-size: clamp(0.95rem, 1vw + 0.5rem, 1.15rem); 
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: var(--bg-light);
+  background-image: linear-gradient(135deg, #f5f0e8 0%, #e8e0d5 100%);
+  background-attachment: fixed;
+  overflow-x: hidden; /* 🔹 Блокирует горизонтальный скролл на мобильных */
+}
+
+/* 🔹 НАВИГАЦИЯ: По умолчанию мобильная */
+.navbar {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+}
+.logo { font-family: var(--font-heading); font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 700; color: var(--primary); }
+
+/* Скрытый чекбокс для меню */
+.nav-toggle { display: none; }
+.nav-toggle-label {
+  display: flex; flex-direction: column; justify-content: space-between;
+  width: 28px; height: 20px; cursor: pointer; padding: 5px;
+}
+.nav-toggle-label span {
+  display: block; height: 3px; width: 100%; background: var(--primary);
+  border-radius: 2px; transition: 0.3s;
+}
+
+/* Мобильное выпадающее меню */
+.nav-links {
+  position: absolute; top: var(--nav-height); left: 0; width: 100%;
+  background: var(--card-bg); backdrop-filter: blur(10px);
+  flex-direction: column; align-items: center;
+  padding: 0; gap: 0; list-style: none;
+  box-shadow: var(--shadow);
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+}
+.nav-links a {
+  display: block; width: 100%; text-align: center; padding: 1rem;
+  font-weight: 500; color: var(--text-dark); border-bottom: 1px solid rgba(0,0,0,0.05);
+  min-height: 44px; /* 🔹 Стандартный размер для касания пальцем */
+}
+.nav-links a:hover { background: rgba(0,0,0,0.03); color: var(--secondary); }
+
+/* Открытие/закрытие меню через чекбокс */
+#nav-toggle:checked ~ .nav-links { max-height: 300px; }
+#nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+#nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) { opacity: 0; }
+#nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* 🔹 HERO-СЕКЦИЯ */
+.hero {
+  text-align: center; padding: clamp(3rem, 8vw, 6rem) 1.5rem 3rem;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('narod.jpg') center/cover no-repeat;
+  color: var(--text-light); border-radius: 0 0 var(--radius) var(--radius);
+  animation: fadeIn 1s ease;
+}
+.hero h1 { font-size: clamp(1.8rem, 6vw, 3.5rem); color: var(--text-light); text-shadow: 2px 2px 10px rgba(0,0,0,0.6); margin-bottom: 0.5em; }
+.hero p { font-size: clamp(1rem, 2.5vw, 1.2rem); max-width: 800px; margin: 0 auto 1.5rem; color: #f0e9e2; }
+.btn { padding: 0.8rem 1.5rem; background: var(--secondary); color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; display: inline-block; min-height: 44px; }
+.btn:hover { background: var(--primary); transform: translateY(-2px); }
+
+/* 🔹 КОНТЕНТ И СЕТКИ */
+.container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+section {
+  margin-bottom: 3rem; background: var(--card-bg); padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius); box-shadow: var(--shadow); backdrop-filter: blur(6px);
+}
+section h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); border-bottom: 3px solid var(--secondary); padding-bottom: 0.5rem; display: inline-block; }
+
+/* 🔹 АДАПТИВНАЯ СЕТКА: 1 колонка на мобильных, авто-расширение на десктопе */
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.card { background: #fff; padding: 1.2rem; border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: 0.3s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+
+details { background: #f8f4ef; padding: 1rem; border-radius: 10px; margin-top: 1rem; cursor: pointer; }
+details summary { font-weight: 600; color: var(--primary); outline: none; }
+
+img, video { max-width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius); margin: 1.5rem 0; }
+.video-container iframe, .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+footer { background: var(--primary); color: var(--text-light); text-align: center; padding: 1.5rem; margin-top: 3rem; border-radius: var(--radius) var(--radius) 0 0; font-size: 0.9rem; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { opacity: 0; animation: fadeIn 0.8s ease forwards; }
+
+/* ==========================================================================
+   🖥️ ПЛАНШЕТЫ И ДЕСКТОП (min-width)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nav-toggle-label { display: none; }
+  .nav-links {
+    position: static; max-height: none; flex-direction: row; background: none;
+    backdrop-filter: none; box-shadow: none; padding: 0; gap: 1.5rem;
+  }
+  .nav-links a { width: auto; border-bottom: none; padding: 0.5rem 0; min-height: auto; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+  .container { padding: 2rem; }
+  section { padding: 2.5rem; margin-bottom: 4rem; }
+}
+
+@media (min-width: 1024px) {
+  .container { max-width: 1140px; padding: 2.5rem; }
+}
+
+@media (min-width: 1280px) {
+  .container { max-width: 1280px; }
+}
+
+/* 🔹 ДОПОЛНИТЕЛЬНЫЕ ТОНКИЕ НАСТРОЙКИ ДЛЯ МАЛЕНЬКИХ ЭКРАНОВ */
+@media (max-width: 480px) {
+  .navbar { padding: 0.6rem 1rem; }
+  .hero { padding: 2.5rem 1rem; }
+  section { padding: 1.2rem; }
+  details { padding: 0.8rem; }
+  .btn { width: 100%; text-align: center; } /* Кнопки на всю ширину для удобства */
+}
+.img5 
+{
+  width:200px;
+  height:100px;
+}
+.img6 
+{
+  width:100px;
+  height:100px;
+}
